@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dynamic DOM</title>
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <nav class="nav" aria-label="Primary">
+      <div class="brand">Playwright Practice Sandbox</div>
+      <a href="../index.html">Home</a>
+      <a href="./locator-basics.html">Locator Basics</a>
+      <a class="active" href="./dynamic-dom.html">Dynamic DOM</a>
+      <a href="./advanced.html">Advanced</a>
+    </nav>
+
+    <div class="grid">
+      <section class="card">
+        <h1 class="h1">Dynamic DOM</h1>
+        <p class="p">Practice timing, visibility, and avoiding brittle selectors.</p>
+      </section>
+
+      <section class="card span-6">
+        <h2 class="h2">Challenge 1: Element renders late</h2>
+        <p class="p">Goal: click “Render Result” then assert the result becomes visible and reads “Loaded result”.</p>
+        <div class="row">
+          <button data-action="render-late" data-target="late-result">Render Result</button>
+          <div id="late-result" class="badge hidden" aria-live="polite">Loaded result</div>
+        </div>
+        <!-- Practice: expect(locator).toBeVisible() after click -->
+      </section>
+
+      <section class="card span-6">
+        <h2 class="h2">Challenge 2: Dynamic class noise</h2>
+        <p class="p">
+          Goal: click “Confirm” using a stable locator. The container’s class changes every reload.
+        </p>
+
+        <!-- Trap: dynamic class changes. Avoid relying on it. -->
+        <div data-random-class="panel" class="card" style="padding: 12px;">
+          <div class="row">
+            <button aria-label="Confirm action" data-testid="confirm-btn">Confirm</button>
+            <span class="badge" id="confirm-status" aria-live="polite">Idle</span>
+          </div>
+        </div>
+
+        <script>
+          document.addEventListener('click', (e) => {
+            const t = e.target;
+            if (t && t.matches && t.matches('[data-testid="confirm-btn"]')) {
+              const s = document.getElementById('confirm-status');
+              if (s) s.textContent = 'Confirmed';
+            }
+          });
+        </script>
+      </section>
+
+      <section class="card span-6">
+        <h2 class="h2">Challenge 3: Hidden clone (attached but not visible)</h2>
+        <p class="p">Goal: click the visible “Delete” button (not the hidden clone).</p>
+
+        <!-- Hidden clone -->
+        <button class="hidden" aria-label="Delete item" data-testid="delete-hidden">Delete</button>
+
+        <!-- Visible -->
+        <button aria-label="Delete item" data-testid="delete-visible">Delete</button>
+
+        <div id="delete-status" class="badge" aria-live="polite" style="margin-top:10px;">Not deleted</div>
+
+        <script>
+          document.addEventListener('click', (e) => {
+            const t = e.target;
+            if (t && t.getAttribute && t.getAttribute('data-testid') === 'delete-visible') {
+              document.getElementById('delete-status').textContent = 'Deleted';
+            }
+          });
+        </script>
+
+        <!-- Practice: visibility filters + strict mode -->
+      </section>
+
+      <section class="card span-6">
+        <h2 class="h2">Challenge 4: Same text, different roles</h2>
+        <p class="p">Goal: click the “Continue” button, not the link.</p>
+        <div class="row">
+          <a href="#" aria-label="Continue link">Continue</a>
+          <button aria-label="Continue button" data-testid="continue-btn">Continue</button>
+        </div>
+        <div id="continue-status" class="badge" aria-live="polite" style="margin-top:10px;">Idle</div>
+        <script>
+          document.addEventListener('click', (e) => {
+            const t = e.target;
+            if (t && t.getAttribute && t.getAttribute('data-testid') === 'continue-btn') {
+              document.getElementById('continue-status').textContent = 'Continued';
+            }
+          });
+        </script>
+      </section>
+    </div>
+  </div>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

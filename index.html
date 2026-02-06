@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Playwright Practice Sandbox</title>
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <nav class="nav" aria-label="Primary">
+      <div class="brand">Playwright Practice Sandbox</div>
+      <a class="active" href="./index.html">Home</a>
+      <a href="./pages/locator-basics.html">Locator Basics</a>
+      <a href="./pages/dynamic-dom.html">Dynamic DOM</a>
+      <a href="./pages/advanced.html">Advanced</a>
+    </nav>
+
+    <div class="grid">
+      <section class="card">
+        <h1 class="h1">Practice real locator decisions</h1>
+        <p class="p">
+          This site is intentionally built with “good” and “bad” patterns so you can practice choosing stable Playwright locators.
+          Use it with <span class="kbd">npx playwright codegen</span> or the Inspector.
+        </p>
+        <div class="notice">
+          Goal: Default to semantic locators (role/label/text) when stable, then testid, then CSS, then XPath only when it truly helps.
+        </div>
+      </section>
+
+      <section class="card span-6">
+        <h2 class="h2">Quick start</h2>
+        <p class="p">Recommended practice loop:</p>
+        <ol style="margin:0; color: var(--muted); line-height: 1.6;">
+          <li>Open a page (Basics/Dynamic/Advanced).</li>
+          <li>Pick a challenge card.</li>
+          <li>Write 2 solutions:
+            <ul style="margin:6px 0 0 18px;">
+              <li>semantic Playwright locator</li>
+              <li>XPath fallback</li>
+            </ul>
+          </li>
+          <li>Run it and validate it selects exactly the intended element.</li>
+        </ol>
+      </section>
+
+      <section class="card span-6">
+        <h2 class="h2">What to practice</h2>
+        <ul style="margin:0; color: var(--muted); line-height: 1.6;">
+          <li>Duplicate text: pick the right one</li>
+          <li>Hidden clones: visible vs attached</li>
+          <li>Dynamic classes: don’t key off noise</li>
+          <li>Hover reveals: discover the trigger</li>
+          <li>Iframe + shadow root basics</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <script src="./assets/app.js"></script>
+</body>
+</html>

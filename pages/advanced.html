@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Advanced</title>
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <nav class="nav" aria-label="Primary">
+      <div class="brand">Playwright Practice Sandbox</div>
+      <a href="../index.html">Home</a>
+      <a href="./locator-basics.html">Locator Basics</a>
+      <a href="./dynamic-dom.html">Dynamic DOM</a>
+      <a class="active" href="./advanced.html">Advanced</a>
+    </nav>
+
+    <div class="grid">
+      <section class="card">
+        <h1 class="h1">Advanced</h1>
+        <p class="p">Hover reveals, dialogs, iframe, and shadow DOM. These are common interview differentiators.</p>
+      </section>
+
+      <section class="card span-6">
+        <h2 class="h2">Challenge 1: Hover reveal</h2>
+        <p class="p">Goal: reveal the “Edit” button by hovering, then click it.</p>
+        <div class="hover-reveal" aria-label="Row actions">
+          <span class="badge">User: Jordan Lee</span>
+          <button class="reveal-target" aria-label="Edit Jordan Lee" data-testid="edit-jordan">Edit</button>
+        </div>
+        <div id="hover-status" class="badge" aria-live="polite" style="margin-top:10px;">Idle</div>
+        <script>
+          document.addEventListener('click', (e) => {
+            const t = e.target;
+            if (t && t.getAttribute && t.getAttribute('data-testid') === 'edit-jordan') {
+              document.getElementById('hover-status').textContent = 'Edited';
+            }
+          });
+        </script>
+        <!-- Practice: hover() then click() -->
+      </section>
+
+      <section class="card span-6">
+        <h2 class="h2">Challenge 2: Dialog open/close + focus target</h2>
+        <p class="p">Goal: open the dialog, fill “Project name”, click Save, assert “Saved”.</p>
+
+        <button data-action="open-dialog" data-dialog="dlg-1" aria-haspopup="dialog">Open dialog</button>
+
+        <div id="dlg-1" class="card hidden" role="dialog" aria-modal="true" aria-label="Project dialog" aria-hidden="true" style="margin-top:12px;">
+          <div class="row" style="justify-content: space-between;">
+            <div class="badge">Project dialog</div>
+            <button data-action="close-dialog" data-dialog-root="dlg-1" aria-label="Close dialog">Close</button>
+          </div>
+
+          <div style="height:12px"></div>
+
+          <label for="project-name">Project name</label>
+          <input id="project-name" data-dialog-focus placeholder="My project" />
+
+          <div style="height:12px"></div>
+
+          <button data-action="save" data-status-region="dialog-status" data-testid="dialog-save">Save</button>
+          <div id="dialog-status" class="badge" aria-live="polite" style="margin-top:10px;">Not saved</div>
+        </div>
+      </section>
+
+      <section class="card span-6">
+        <h2 class="h2">Challenge 3: Iframe</h2>
+        <p class="p">Goal: inside the iframe, fill Email then click the enabled “Continue” and assert “Iframe continued”.</p>
+        <iframe
+          id="practice-iframe"
+          title="Practice iframe"
+          style="width:100%; height:220px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.12); background: #fff;"
+        ></iframe>
+        <!-- Practice: frameLocator('iframe[title="Practice iframe"]') ... -->
+      </section>
+
+      <section class="card span-6">
+        <h2 class="h2">Challenge 4: Shadow DOM</h2>
+        <p class="p">Goal: inside the shadow root, fill Search then click Save and assert “Shadow saved”.</p>
+        <div id="shadow-host" class="card" style="background: #fff; color: #000; border-color: rgba(0,0,0,0.12);"></div>
+        <!-- Practice: Playwright can pierce open shadow DOM with locators -->
+      </section>
+    </div>
+  </div>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

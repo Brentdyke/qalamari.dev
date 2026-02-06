@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Locator Basics</title>
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <nav class="nav" aria-label="Primary">
+      <div class="brand">Playwright Practice Sandbox</div>
+      <a href="../index.html">Home</a>
+      <a class="active" href="./locator-basics.html">Locator Basics</a>
+      <a href="./dynamic-dom.html">Dynamic DOM</a>
+      <a href="./advanced.html">Advanced</a>
+    </nav>
+
+    <div class="grid">
+      <section class="card">
+        <h1 class="h1">Locator Basics</h1>
+        <p class="p">
+          Each card is a mini interview prompt. Try to solve each one using a semantic locator first.
+          Then write an XPath fallback.
+        </p>
+      </section>
+
+      <section class="card span-6">
+        <h2 class="h2">Challenge 1: Click “Save” (unique role + name)</h2>
+        <p class="p">Goal: click the Save button and assert the status reads <span class="kbd">Saved</span>.</p>
+        <div class="row">
+          <button data-action="save" data-status-region="status-1">Save</button>
+          <div id="status-1" aria-live="polite" class="badge">Not saved</div>
+        </div>
+        <!-- Expected best: getByRole('button', { name: 'Save' }) -->
+      </section>
+
+      <section class="card span-6">
+        <h2 class="h2">Challenge 2: Click the correct “Save” (duplicate text)</h2>
+        <p class="p">Goal: click the Save button inside the “Profile” panel, not the “Billing” panel.</p>
+        <div class="grid" style="grid-template-columns: repeat(12, 1fr); gap: 10px;">
+          <div class="card" style="grid-column: span 6; padding: 12px;">
+            <div class="badge">Profile</div>
+            <div style="height:10px"></div>
+            <button data-action="save" data-status-region="status-profile" aria-label="Save Profile">Save</button>
+            <div id="status-profile" aria-live="polite" class="badge">Not saved</div>
+          </div>
+          <div class="card" style="grid-column: span 6; padding: 12px;">
+            <div class="badge">Billing</div>
+            <div style="height:10px"></div>
+            <button data-action="save" data-status-region="status-billing" aria-label="Save Billing">Save</button>
+            <div id="status-billing" aria-live="polite" class="badge">Not saved</div>
+          </div>
+        </div>
+        <!-- Trap: getByText('Save') alone is ambiguous -->
+      </section>
+
+      <section class="card span-6">
+        <h2 class="h2">Challenge 3: Fill “Email” (label-based)</h2>
+        <p class="p">Goal: fill the Email field with any value.</p>
+        <div class="stack">
+          <label for="email-basic">Email</label>
+          <input id="email-basic" type="email" placeholder="name@example.com" />
+        </div>
+        <!-- Expected best: getByLabel('Email') -->
+      </section>
+
+      <section class="card span-6">
+        <h2 class="h2">Challenge 4: Select “State” (select + options)</h2>
+        <p class="p">Goal: choose “Arkansas” from the State dropdown.</p>
+        <div class="stack">
+          <label for="state-basic">State</label>
+          <select id="state-basic" name="state">
+            <option value="">Choose...</option>
+            <option value="ar">Arkansas</option>
+            <option value="tx">Texas</option>
+            <option value="il">Illinois</option>
+          </select>
+        </div>
+        <!-- Expected best: getByLabel('State') then selectOption -->
+      </section>
+
+      <section class="card span-6">
+        <h2 class="h2">Challenge 5: Check the right checkbox (same label text twice)</h2>
+        <p class="p">Goal: check “Send alerts” under Notifications (not under Marketing).</p>
+
+        <div class="grid" style="grid-template-columns: repeat(12, 1fr); gap: 10px;">
+          <fieldset class="card" style="grid-column: span 6; padding: 12px;">
+            <legend class="badge">Notifications</legend>
+            <div style="height:10px"></div>
+            <label>
+              <input type="checkbox" name="notify" />
+              Send alerts
+            </label>
+          </fieldset>
+
+          <fieldset class="card" style="grid-column: span 6; padding: 12px;">
+            <legend class="badge">Marketing</legend>
+            <div style="height:10px"></div>
+            <label>
+              <input type="checkbox" name="mkt" />
+              Send alerts
+            </label>
+          </fieldset>
+        </div>
+
+        <!-- Trap: getByLabel('Send alerts') is ambiguous unless you scope to fieldset/legend -->
+      </section>
+
+      <section class="card span-6">
+        <h2 class="h2">Challenge 6: Table row action</h2>
+        <p class="p">Goal: Click “View” for the row where Name is “Nina Patel”.</p>
+        <table class="table" aria-label="Users">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Role</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Alex Morgan</td>
+              <td>Owner</td>
+              <td><a href="#" role="button" aria-label="View Alex Morgan">View</a></td>
+            </tr>
+            <tr>
+              <td>Nina Patel</td>
+              <td>Editor</td>
+              <td><a href="#" role="button" aria-label="View Nina Patel" data-testid="view-nina">View</a></td>
+            </tr>
+            <tr>
+              <td>Jordan Lee</td>
+              <td>Viewer</td>
+              <td><a href="#" role="button" aria-label="View Jordan Lee">View</a></td>
+            </tr>
+          </tbody>
+        </table>
+        <!-- Practice: locate row by text then find action within row -->
+      </section>
+    </div>
+  </div>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>
